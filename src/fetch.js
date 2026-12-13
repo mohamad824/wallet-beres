@@ -5,7 +5,14 @@
 
 import { TOKEN_PROGRAM, TOKEN_2022_PROGRAM, normalizeTokenAccount, parseMint, isEmpty } from './logic.js';
 
+// Order matters: api.mainnet-beta.solana.com answers getTokenAccountsByOwner
+// with 403 "Access forbidden" and PublicNode with -32602 "Request blocked"
+// (both verified 13 Dec 2026 with Origin https://mohamad824.github.io), so
+// the CORS-open public endpoints that accept the method go first and the
+// two restricted ones remain as last resorts for the lighter methods.
 export const RPC_ENDPOINTS = [
+  'https://solana.api.onfinality.io/public',
+  'https://solana-mainnet.g.alchemy.com/v2/demo',
   'https://api.mainnet-beta.solana.com',
   'https://solana-rpc.publicnode.com',
 ];
@@ -15,7 +22,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let rpcIndex = 0;
 export async function rpc(method, params, { paceMs = 350 } = {}) {
   let lastErr;
-  for (let attempt = 0; attempt < 6; attempt++) {
+  // Three full cycles through the endpoint list before giving up.
+  for (let attempt = 0; attempt < RPC_ENDPOINTS.length * 3; attempt++) {
     const url = RPC_ENDPOINTS[rpcIndex % RPC_ENDPOINTS.length];
     try {
       const res = await fetch(url, {
@@ -23,8 +31,21 @@ export async function rpc(method, params, { paceMs = 350 } = {}) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
       });
-      if (res.status === 429) { rpcIndex++; lastErr = new Error(`rate limited by ${url}`); await sleep(1500 * (attempt + 1)); continue; }
-      const data = await res.json();
+      if (res.status === 429) {
+        rpcIndex++; lastErr = new Error(`${method}: rate limited by ${url}`);
+        await sleep(1200 * (attempt + 1)); continue;
+      }
+      if (res.status === 403) {
+        // Method blocked on this endpoint (e.g. mainnet-beta's
+        // getTokenAccountsByOwner) — rotate immediately, short pause.
+        rpcIndex++; lastErr = new Error(`${method}: access forbidden by ${url}`);
+        await sleep(300); continue;
+      }
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !data) {
+        rpcIndex++; lastErr = new Error(`${method}: HTTP ${res.status} from ${url}`);
+        await sleep(600 * (attempt + 1)); continue;
+      }
       if (data.error) {
         // "Request blocked" (-32602) happens on some public endpoints for
         // large getTokenAccountsByOwner calls — try the next endpoint.
