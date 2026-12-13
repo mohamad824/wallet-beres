@@ -1,0 +1,75 @@
+Wallet Beres demo narration (English, Piper TTS en_US-lessac-medium, local)
+Figures cross-checked against data/demo-snapshots.json, snapshot 2026-12-13, SOL $57.98 via CoinGecko.
+
+[problem] Your wallet is probably holding money you forgot about
+  SAY: Your Solana wallet is probably holding money you forgot about.
+  CAP: Your Solana wallet is probably holding money you forgot about.
+  SAY: Every token you ever received opened a token account, and each one locks a small SOL rent deposit.
+  CAP: Every token you received opened a token account locking a small SOL rent deposit.
+  SAY: Approvals can stay active, issuers can keep powerful controls, and dust piles up.
+  CAP: Approvals can stay active, issuers can keep powerful controls, and dust piles up.
+  SAY: Wallet Beres scans any wallet read-only, and explains it all in plain language.
+  CAP: Wallet Beres scans any wallet read-only and explains it in plain language.
+
+[demo-b] Demo B: $4.88 locked in 93 empty accounts
+  SAY: Here is a real public wallet, recorded on the thirteenth of December, twenty twenty-six.
+  CAP: A real public wallet, recorded 13 December 2026 (Demo B).
+  SAY: Its SOL balance is just about zero point zero zero four one SOL.
+  CAP: SOL balance: about 0.0041 SOL.
+  SAY: But ninety-three of its ninety-six token accounts are empty, locking zero point zero eight four two zero seven SOL, about four dollars eighty-eight.
+  CAP: But 93 of 96 token accounts are empty, locking 0.084207 SOL, about $4.88.
+  SAY: That is roughly twenty times the wallet's entire SOL balance, sitting in accounts that hold nothing.
+  CAP: Roughly 20 times the wallet's entire SOL balance, in accounts holding nothing.
+
+[demo-b-action] The fix, simulated: net 0.084182 SOL back
+  SAY: The same wallet holds three priced tokens worth forty-four dollars twenty-three, and one token, BUNK, is ninety-seven point nine percent of that value.
+  CAP: 3 priced tokens worth $44.23; BUNK alone is 97.9% of that value.
+  SAY: Wallet Beres puts the fix first: close the ninety-three empty accounts.
+  CAP: Wallet Beres puts the fix first: close the 93 empty accounts.
+  SAY: The simulation estimates base fees of zero point zero zero zero zero two five SOL, for a net of about zero point zero eight four one eight two SOL back.
+  CAP: Simulation: estimated base fees 0.000025 SOL, net about 0.084182 SOL back.
+  SAY: Nothing is signed. It is a preview only.
+  CAP: Nothing is signed. It is a preview only.
+
+[demo-a] Demo A: a busy trader, 8 tokens with high issuer powers
+  SAY: Demo A is a busy trader: fifty-eight token accounts, sixteen empty, with zero point zero one two one three six SOL, about seventy cents, reclaimable.
+  CAP: Demo A, busy trader: 58 token accounts, 16 empty, 0.012136 SOL (about $0.70) reclaimable.
+  SAY: Forty-two holdings are priced at four hundred ninety-one dollars twenty, including nine dust holdings worth thirty-seven cents in total.
+  CAP: 42 holdings priced at $491.20, including 9 dust holdings worth $0.37 in total.
+  SAY: More importantly, eight held tokens carry high issuer powers: permanent delegate, transfer hook, pausable, and similar Token twenty twenty-two extensions.
+  CAP: 8 held tokens carry high issuer powers: permanent delegate, transfer hook, pausable and similar Token-2022 extensions.
+  SAY: That is not automatically a scam. Regulated assets use these powers deliberately. The point is that holders should know.
+  CAP: Not automatically a scam: regulated assets use these powers deliberately. Holders should know.
+
+[actions] An ordered action list: risk first, then money
+  SAY: So the app gives an ordered action list: risk first, then money.
+  CAP: An ordered action list: risk first, then money.
+  SAY: Each item previews what changes, with safe steps to do it inside your own wallet app.
+  CAP: Each item previews what changes, with safe steps for your own wallet app.
+  SAY: It also checks active approvals, called delegates: another address that can still move your tokens, and whether that covers your whole balance.
+  CAP: It also checks active approvals (delegates) that can still move your tokens.
+
+[how] How it works: public RPC plus CoinGecko data
+  SAY: Public Solana RPC reads balances, token accounts for both token programs, and mint bytes, parsed in your browser to find Token twenty twenty-two extensions.
+  CAP: Public Solana RPC reads balances, token accounts (both programs) and mint bytes, parsed in-browser for Token-2022 extensions.
+  SAY: CoinGecko's keyless API provides the SOL price, fifty-seven dollars ninety-eight in these snapshots, and GeckoTerminal provides token names and prices.
+  CAP: CoinGecko keyless API: SOL price ($57.98 in these snapshots). GeckoTerminal: token names and prices.
+  SAY: Every figure carries its source and capture timestamp, and recorded demos are labelled separately from live scans.
+  CAP: Every figure carries its source and timestamp. Recorded demos are labelled; live scans say LIVE.
+
+[limits] Honest limitations: read-only by construction
+  SAY: Wallet Beres never connects, never signs, and never builds a transaction.
+  CAP: Read-only by construction: never connects, never signs, never builds a transaction.
+  SAY: Neither demo wallet had an active delegate, so that check shows zero here. It runs on every live scan.
+  CAP: Neither demo had an active delegate (shown as 0); the check runs on every live scan.
+  SAY: Prices come from DEX pools and can be stale, tokens with no market say no price found, and compressed NFTs, staking and LP positions are out of scope.
+  CAP: DEX prices can be stale; no market means 'no price found'. Compressed NFTs, staking and LP positions are out of scope.
+
+[close] Try Wallet Beres on any Solana address
+  SAY: Try it on any Solana address at mohamad eight two four dot github dot io slash wallet-beres, or open Demo B directly with question mark demo equals two.
+  CAP: Live: mohamad824.github.io/wallet-beres  (Demo B: ?demo=2)
+  SAY: The code is open source on GitHub. Beres is Indonesian for sorted.
+  CAP: Open source: github.com/mohamad824/wallet-beres. 'Beres' is Indonesian for sorted.
+  SAY: Price data by CoinGecko and GeckoTerminal. Thanks for watching.
+  CAP: Price data by CoinGecko and GeckoTerminal. Thanks for watching.
+

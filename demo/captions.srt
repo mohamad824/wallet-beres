@@ -1,0 +1,188 @@
+1
+00:00:00,350 --> 00:00:03,009
+Your Solana wallet is probably holding money you forgot about.
+
+2
+00:00:03,289 --> 00:00:07,019
+Every token you received opened a token account locking a small
+
+3
+00:00:07,019 --> 00:00:08,026
+SOL rent deposit.
+
+4
+00:00:08,306 --> 00:00:11,945
+Approvals can stay active, issuers can keep powerful controls, and
+
+5
+00:00:11,945 --> 00:00:12,717
+dust piles up.
+
+6
+00:00:12,997 --> 00:00:16,682
+Wallet Beres scans any wallet read-only and explains it in plain
+
+7
+00:00:16,682 --> 00:00:17,200
+language.
+
+8
+00:00:17,830 --> 00:00:21,952
+A real public wallet, recorded 13 December 2026 (Demo B).
+
+9
+00:00:22,232 --> 00:00:25,900
+SOL balance: about 0.0041 SOL.
+
+10
+00:00:26,180 --> 00:00:32,726
+But 93 of 96 token accounts are empty, locking 0.084207 SOL, about
+
+11
+00:00:32,726 --> 00:00:33,321
+$4.88.
+
+12
+00:00:33,601 --> 00:00:37,188
+Roughly 20 times the wallet's entire SOL balance, in accounts
+
+13
+00:00:37,188 --> 00:00:38,128
+holding nothing.
+
+14
+00:00:38,758 --> 00:00:45,527
+3 priced tokens worth $44.23; BUNK alone is 97.9% of that value.
+
+15
+00:00:45,807 --> 00:00:49,337
+Wallet Beres puts the fix first: close the 93 empty accounts.
+
+16
+00:00:49,617 --> 00:00:57,088
+Simulation: estimated base fees 0.000025 SOL, net about 0.084182
+
+17
+00:00:57,088 --> 00:00:58,138
+SOL back.
+
+18
+00:00:58,418 --> 00:01:00,565
+Nothing is signed. It is a preview only.
+
+19
+00:01:01,195 --> 00:01:07,027
+Demo A, busy trader: 58 token accounts, 16 empty, 0.012136 SOL
+
+20
+00:01:07,027 --> 00:01:09,473
+(about $0.70) reclaimable.
+
+21
+00:01:09,753 --> 00:01:14,549
+42 holdings priced at $491.20, including 9 dust holdings worth
+
+22
+00:01:14,549 --> 00:01:15,709
+$0.37 in total.
+
+23
+00:01:15,989 --> 00:01:19,765
+8 held tokens carry high issuer powers: permanent delegate,
+
+24
+00:01:19,765 --> 00:01:23,477
+transfer hook, pausable and similar Token-2022 extensions.
+
+25
+00:01:23,757 --> 00:01:27,770
+Not automatically a scam: regulated assets use these powers
+
+26
+00:01:27,770 --> 00:01:30,083
+deliberately. Holders should know.
+
+27
+00:01:30,713 --> 00:01:33,882
+An ordered action list: risk first, then money.
+
+28
+00:01:34,162 --> 00:01:37,625
+Each item previews what changes, with safe steps for your own
+
+29
+00:01:37,625 --> 00:01:38,249
+wallet app.
+
+30
+00:01:38,529 --> 00:01:44,264
+It also checks active approvals (delegates) that can still move
+
+31
+00:01:44,264 --> 00:01:45,356
+your tokens.
+
+32
+00:01:45,986 --> 00:01:50,186
+Public Solana RPC reads balances, token accounts (both programs)
+
+33
+00:01:50,186 --> 00:01:54,124
+and mint bytes, parsed in-browser for Token-2022 extensions.
+
+34
+00:01:54,404 --> 00:01:59,369
+CoinGecko keyless API: SOL price ($57.98 in these snapshots).
+
+35
+00:01:59,369 --> 00:02:02,462
+GeckoTerminal: token names and prices.
+
+36
+00:02:02,742 --> 00:02:06,340
+Every figure carries its source and timestamp. Recorded demos are
+
+37
+00:02:06,340 --> 00:02:08,001
+labelled; live scans say LIVE.
+
+38
+00:02:08,631 --> 00:02:11,507
+Read-only by construction: never connects, never signs, never
+
+39
+00:02:11,507 --> 00:02:12,497
+builds a transaction.
+
+40
+00:02:12,777 --> 00:02:16,903
+Neither demo had an active delegate (shown as 0); the check runs
+
+41
+00:02:16,903 --> 00:02:18,128
+on every live scan.
+
+42
+00:02:18,408 --> 00:02:22,368
+DEX prices can be stale; no market means 'no price found'.
+
+43
+00:02:22,368 --> 00:02:26,396
+Compressed NFTs, staking and LP positions are out of scope.
+
+44
+00:02:27,026 --> 00:02:35,025
+Live: mohamad824.github.io/wallet-beres (Demo B: ?demo=2)
+
+45
+00:02:35,305 --> 00:02:37,867
+Open source: github.com/mohamad824/wallet-beres. 'Beres' is
+
+46
+00:02:37,867 --> 00:02:38,822
+Indonesian for sorted.
+
+47
+00:02:39,102 --> 00:02:42,758
+Price data by CoinGecko and GeckoTerminal. Thanks for watching.
+
