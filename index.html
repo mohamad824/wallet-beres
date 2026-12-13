@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallet Beres — tidy up your Solana wallet, read-only</title>
+<meta name="description" content="Scan any Solana wallet read-only: SOL locked in empty token accounts you can reclaim, active approvals, issuer powers hidden in Token-2022 mints, and dust — explained in plain language. Prices by CoinGecko / GeckoTerminal.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true">✓</span> Wallet&nbsp;Beres</div>
+    <h1>Your wallet is probably holding money you forgot about.</h1>
+    <p class="sub">Every token you ever received opened an account with a small SOL deposit locked inside.
+    Wallet Beres scans a Solana wallet <strong>read-only</strong> and shows, in plain language:
+    how much SOL you can reclaim from empty accounts, which approvals are still active,
+    what powers token issuers kept for themselves, and what your dust is actually worth.</p>
+    <p class="badges">
+      <span class="badge">Read-only — never connects, never signs</span>
+      <span class="badge">No API key, no account</span>
+      <span class="badge">Prices: CoinGecko / GeckoTerminal</span>
+    </p>
+    <form id="scan-form" class="scan">
+      <label class="sr" for="address">Solana wallet address</label>
+      <input id="address" type="text" spellcheck="false" autocomplete="off"
+             placeholder="Paste any Solana wallet address…">
+      <button type="submit" id="scan-btn">Scan wallet</button>
+    </form>
+    <div class="demos">
+      <span>Or look at a real public wallet:</span>
+      <button type="button" data-demo="0">Demo A — busy trader</button>
+      <button type="button" data-demo="1">Demo B — 93 empty accounts</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="report" aria-live="polite"></section>
+
+  <section class="card">
+    <h2>How to actually do the cleanup — safely, in your own wallet</h2>
+    <ol class="steps">
+      <li><strong>Never type your seed phrase anywhere.</strong> Wallet Beres never asks for it, and neither
+      should any cleanup tool. If a site asks, close the tab.</li>
+      <li><strong>Reclaiming rent:</strong> most wallet apps (Phantom, Solflare, Backpack) can close empty
+      token accounts from their token / collectibles management screens, or show a “claim rent” prompt.
+      Closing an empty account returns its deposit to you; it cannot touch tokens you still hold,
+      because the account must be at zero balance to close.</li>
+      <li><strong>Revoking approvals:</strong> in your wallet app, look for connected apps / token approvals
+      and revoke anything you no longer use. Revoking only removes the other address’s permission to move
+      that token — your balance does not move.</li>
+      <li><strong>Dust:</strong> check the value here first. Burning dust to recover account rent is
+      irreversible, and some “burn” sites are scams that drain wallets — prefer doing it inside your
+      own wallet app, and verify every transaction preview before signing.</li>
+      <li><strong>Issuer powers</strong> (permanent delegate, transfer hook, freeze authority…) cannot be
+      revoked by you. They are sometimes legitimate — regulated tokenized stocks use them on purpose —
+      but you are trusting the issuer, so size positions accordingly.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>How it works &amp; limitations</h2>
+    <ul class="steps">
+      <li>Token accounts come from Solana public RPC (<code>getTokenAccountsByOwner</code>, both the classic
+      SPL Token and Token-2022 programs). Reclaimable SOL is the actual lamport balance sitting in each
+      zero-balance account — not an estimate.</li>
+      <li>Issuer powers are read from the mint accounts themselves: mint/freeze authorities plus
+      Token-2022 extension TLVs (permanent delegate, transfer hook, default account state, pausable,
+      transfer fee, scaled UI amount…), parsed in your browser.</li>
+      <li>SOL price comes from the CoinGecko keyless API; token names, symbols and USD prices from the
+      GeckoTerminal keyless API (CoinGecko’s DEX data). A token with no market is labelled
+      “no price found” — never silently counted as $0.</li>
+      <li>Public RPCs rate-limit. Scans are paced, fall back across endpoints, and the demo wallets ship
+      as recorded snapshots (labelled RECORDED with capture time) so the page always works.</li>
+      <li>Mint details are checked for up to 200 held/delegated mints per scan; anything beyond that is
+      reported as skipped, not hidden. NFT compressed assets and staking positions are out of scope.</li>
+      <li>Nothing here is financial advice, and no transaction is ever prepared or signed for you.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Wallet Beres — “beres” is Indonesian for “sorted / taken care of”.
+  Built for the Superteam Long Tail Consumer Apps track with CoinGecko data.
+  <a href="https://github.com/mohamad824/wallet-beres">Source on GitHub</a> (MIT).</p>
+</footer>
+
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
