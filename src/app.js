@@ -189,7 +189,7 @@ async function showDemo(i) {
   try {
     const snapshots = await loadDemos();
     render(snapshots[i]);
-    setStatus(`Showing ${snapshots[i].provenance.label} — recorded ${snapshots[i].provenance.capturedAt}. Paste an address above for a live scan.`);
+    setStatus(`Showing ${snapshots[i].provenance.label} — recorded ${snapshots[i].provenance.capturedAt}. Paste an address above for a best-effort live scan.`);
   } catch (e) {
     setStatus(`Could not load the demo snapshot: ${e.message}`, true);
   }
@@ -212,7 +212,7 @@ $('#scan-form').addEventListener('submit', async (ev) => {
     render(report);
     setStatus('Live scan complete. Nothing was connected or signed — this was read-only.');
   } catch (e) {
-    setStatus(`Live scan failed (${e.message}). Public RPCs rate-limit; wait a moment and retry, or explore a recorded demo below.`, true);
+    setStatus(`Live scan failed (${e.message}). Live scan is best-effort via public RPCs, which rate-limit or block this method; wait and retry, or explore a recorded demo below.`, true);
   } finally {
     btn.disabled = false;
   }

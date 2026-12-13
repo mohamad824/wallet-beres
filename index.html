@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wallet Beres — tidy up your Solana wallet, read-only</title>
-<meta name="description" content="Scan any Solana wallet read-only: SOL locked in empty token accounts you can reclaim, active approvals, issuer powers hidden in Token-2022 mints, and dust — explained in plain language. Prices by CoinGecko / GeckoTerminal.">
+<meta name="description" content="Explore recorded Solana wallet scans read-only, with best-effort live scan: SOL locked in empty token accounts you can reclaim, active approvals, issuer powers hidden in Token-2022 mints, and dust — explained in plain language. Prices by CoinGecko / GeckoTerminal.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,7 +13,7 @@
     <div class="brand"><span class="logo" aria-hidden="true">✓</span> Wallet&nbsp;Beres</div>
     <h1>Your wallet is probably holding money you forgot about.</h1>
     <p class="sub">Every token you ever received opened an account with a small SOL deposit locked inside.
-    Wallet Beres scans a Solana wallet <strong>read-only</strong> and shows, in plain language:
+    Wallet Beres explores recorded Solana wallet scans <strong>read-only</strong> (live scan is best-effort via public RPC) and shows, in plain language:
     how much SOL you can reclaim from empty accounts, which approvals are still active,
     what powers token issuers kept for themselves, and what your dust is actually worth.</p>
     <p class="badges">
@@ -24,11 +24,11 @@
     <form id="scan-form" class="scan">
       <label class="sr" for="address">Solana wallet address</label>
       <input id="address" type="text" spellcheck="false" autocomplete="off"
-             placeholder="Paste any Solana wallet address…">
+             placeholder="Paste a Solana wallet address (live scan: best-effort)…">
       <button type="submit" id="scan-btn">Scan wallet</button>
     </form>
     <div class="demos">
-      <span>Or look at a real public wallet:</span>
+      <span>Start with a recorded real public wallet:</span>
       <button type="button" data-demo="0">Demo A — busy trader</button>
       <button type="button" data-demo="1">Demo B — 93 empty accounts</button>
     </div>
@@ -72,7 +72,7 @@
       <li>SOL price comes from the CoinGecko keyless API; token names, symbols and USD prices from the
       GeckoTerminal keyless API (CoinGecko’s DEX data). A token with no market is labelled
       “no price found” — never silently counted as $0.</li>
-      <li>Public RPCs rate-limit. Scans are paced, fall back across endpoints, and the demo wallets ship
+      <li>Live scan is best-effort: public RPCs rate-limit or block getTokenAccountsByOwner (re-tested 13 Dec 2026; no keyless mainnet endpoint answered reliably). Scans are paced and fall back across endpoints, and the demo wallets ship
       as recorded snapshots (labelled RECORDED with capture time) so the page always works.</li>
       <li>Mint details are checked for up to 200 held/delegated mints per scan; anything beyond that is
       reported as skipped, not hidden. NFT compressed assets and staking positions are out of scope.</li>

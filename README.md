@@ -5,14 +5,15 @@
 Every token you ever received opened a token account with a small SOL deposit
 locked inside it. Approvals you granted once may still be active. Some tokens
 you hold let their issuer freeze, pause, tax, or even move your balance.
-Wallet Beres scans any Solana wallet **read-only** and explains all of it in
+Wallet Beres explores recorded Solana wallet scans **read-only** (live scan
+is best-effort via public RPC — see Limitations) and explains all of it in
 plain language — then tells you, in order, what to do about it.
 
 “*Beres*” is Indonesian for “sorted / taken care of”.
 
 **Live demo:** https://mohamad824.github.io/wallet-beres/
 (deep links: `?demo=2` for the empty-account-heavy wallet,
-`?wallet=<address>` for a live scan of any address)
+`?wallet=<address>` for a best-effort live scan of an address)
 
 ![Wallet Beres dashboard — recorded snapshot of a real public trader wallet](docs/dashboard.png)
 
@@ -74,8 +75,9 @@ the UI as **RECORDED**; live scans are labelled **LIVE**.
 
 ## How Solana is used
 
-- Public RPC only (`api.mainnet-beta.solana.com`, falling back to
-  `solana-rpc.publicnode.com`), paced with backoff on HTTP 429:
+- Public RPC only (OnFinality public and Alchemy demo first, then
+  `api.mainnet-beta.solana.com` and `solana-rpc.publicnode.com`), paced with
+  backoff on HTTP 403/429:
   `getBalance`, `getTokenAccountsByOwner` (jsonParsed, both token programs),
   `getMultipleAccounts` for mint bytes, `getMinimumBalanceForRentExemption`
   as a reference figure.
@@ -87,8 +89,12 @@ the UI as **RECORDED**; live scans are labelled **LIVE**.
 
 ## Limitations
 
-- Public RPCs rate-limit; very large wallets (thousands of token accounts)
-  return big responses and may need a retry. Mint details are checked for up
+- Live scan is **best-effort, not guaranteed**: re-tested 13 Dec 2026 with
+  Origin `https://mohamad824.github.io`, no keyless mainnet endpoint
+  answered `getTokenAccountsByOwner` reliably (OnFinality/Alchemy demo 429
+  shared rate-limit, mainnet-beta/PublicNode/Ankr 403, dRPC paid-plan only).
+  The recorded demos are the primary experience; live scan succeeds only
+  when a public endpoint has quota. Very large wallets may also need a retry. Mint details are checked for up
   to 200 held/delegated mints per scan; anything beyond is reported as
   skipped, not hidden.
 - Prices are spot prices from DEX pools via GeckoTerminal; thin pools can be

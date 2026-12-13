@@ -77,7 +77,9 @@ Limitations, honestly: Wallet Beres is read-only by construction — no
 wallet connection, no signing, no transaction building, no custody — so it
 can explain and simulate but never act for you. Neither demo wallet had an
 active delegate, so that check shows zero in the demos; it runs on every
-live scan. Public RPCs rate-limit, so very large wallets may need a retry,
+live scan. Live scan is best-effort via public RPCs, which rate-limit or
+block getTokenAccountsByOwner, so it may need a retry and the recorded
+demos are the primary experience; very large wallets may also need a retry,
 and mint details are checked for up to 200 held or delegated mints per
 scan, with anything beyond reported as skipped. Prices are spot prices
 from DEX pools and can be stale or manipulable on thin pools. Compressed

@@ -5,11 +5,12 @@
 
 import { TOKEN_PROGRAM, TOKEN_2022_PROGRAM, normalizeTokenAccount, parseMint, isEmpty } from './logic.js';
 
-// Order matters: api.mainnet-beta.solana.com answers getTokenAccountsByOwner
-// with 403 "Access forbidden" and PublicNode with -32602 "Request blocked"
-// (both verified 13 Dec 2026 with Origin https://mohamad824.github.io), so
-// the CORS-open public endpoints that accept the method go first and the
-// two restricted ones remain as last resorts for the lighter methods.
+// Live scan is best-effort. Re-tested 13 Dec 2026 with Origin
+// https://mohamad824.github.io for getTokenAccountsByOwner: OnFinality
+// public and Alchemy demo answered 429 (shared rate-limit), mainnet-beta,
+// PublicNode and Ankr 403, dRPC paid-plan only — no keyless mainnet
+// endpoint answered reliably. The least-restricted endpoints go first;
+// recorded demos are the primary experience.
 export const RPC_ENDPOINTS = [
   'https://solana.api.onfinality.io/public',
   'https://solana-mainnet.g.alchemy.com/v2/demo',
